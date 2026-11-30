@@ -2,12 +2,13 @@
     /* Color palettes to be generated/named using www.coolors.co */
 
     /* Colors Brand */
-    --french-blue: #023e8aff;
-    --bright-teal-blue: #0077b6ff;
-    --blue-green: #0096c7ff;
-    --turquoise-surf: #00b4d8ff;
-    --sky-aqua: #48cae4ff;
-    --frosted-blue: #90e0efff;
+    --french-blue: #023e8a;
+    --bright-teal-blue: #0077b6;
+    --blue-green: #0096c7;
+    --turquoise-surf: #00b4d8;
+    --sky-aqua: #48cae4;
+    --frosted-blue: #90e0ef;
+    --light-cyan: #caf0f8;
 
     /* Colors Grayscale */
     --white: #FFFFFF;
@@ -21,11 +22,9 @@
     --success-green: #00a300;
     --warning-amber: #ffa300;
     --utility-blue: #0000a3;
-
 }
 
 /* Fonts */
-
 .font-reg {
     font-family: "Comic Neue", cursive;
     font-weight: 400;
