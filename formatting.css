@@ -1,5 +1,4 @@
 :root {
-
     /* Quick Dev Reference */
     --footheader: var(--french-blue);
     --footheader-text: var(--turquoise-surf);
@@ -11,7 +10,36 @@
     --sidebar-text: var(--white);
     --sidebar-icon-text: var(--black);
 
-    /* =================== */
+    /* Theme Surface & Control Variables (Light Mode Defaults) */
+    --page-bg: var(--white);
+    --card-bg: var(--white);
+    --input-bg: var(--white);
+    --heading-text: var(--black);
+    --body-text: var(--black);
+    --card-subtext: var(--bright-teal-blue);
+    --btn-bg: var(--french-blue);
+    --btn-text: var(--turquoise-surf);
+    --switch-track: var(--silver);
+    --switch-thumb: var(--white);
+}
+
+/* Dark Theme Overrides (Using ONLY stylings.css palette) */
+[data-theme="dark"] {
+    --page-bg: var(--black);
+    --card-bg: var(--gunmetal);
+    --input-bg: var(--gunmetal);
+    --heading-text: var(--turquoise-surf);
+    --body-text: var(--silver);
+    --text-common: var(--turquoise-surf);
+    --card-subtext: var(--turquoise-surf);
+    --border-common: var(--blue-green);
+    --sidebar-bg: var(--gunmetal);
+    --sidebar-text: var(--light-cyan);
+    --sidebar-icon-text: var(--french-blue);
+    --btn-bg: var(--french-blue);
+    --btn-text: var(--turquoise-surf);
+    --switch-track: var(--blue-green);
+    --switch-thumb: var(--light-cyan);
 }
 
 html,
@@ -24,6 +52,8 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    background-color: var(--page-bg);
+    color: var(--body-text);
 }
 
 main {
@@ -69,12 +99,13 @@ footer {
     cursor: pointer;
     border: solid var(--border-common);
     color: var(--text-common);
-    background: var(--white);
+    background: var(--input-bg);
 }
 
 .login-box input {
     border: solid var(--border-common);
     color: var(--text-common);
+    background: var(--input-bg);
     font-size: large;
 }
 
@@ -148,7 +179,7 @@ main:has(.columns-list) {
     width: 100%;
     max-width: 340px;
     box-sizing: border-box;
-    background: var(--white);
+    background: var(--card-bg);
     border: 2px solid var(--border-common);
     border-radius: 12px;
     padding: 0.75rem 1rem;
@@ -165,7 +196,7 @@ main:has(.columns-list) {
     margin-bottom: 0.5rem;
     border-bottom: 1px solid var(--frosted-blue);
     font-size: 0.85rem;
-    color: var(--bright-teal-blue);
+    color: var(--card-subtext);
 }
 
 /* Task Description */
@@ -262,4 +293,118 @@ body.app-layout .page-wrapper {
 
 body.app-layout main {
     margin: 2vh 3vw;
+}
+
+/* =========================================
+   Settings Page Layout & Controls
+   ========================================= */
+
+.settings-container {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.settings-container h1,
+.settings-container h2,
+.settings-container strong {
+    color: var(--heading-text);
+}
+
+.settings-container p,
+.settings-container span {
+    color: var(--body-text);
+}
+
+.settings-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--card-bg);
+    border: 2px solid var(--border-common);
+    border-radius: 12px;
+}
+
+.settings-card h2,
+.settings-card p {
+    margin: 0;
+}
+
+.settings-card h2 {
+    margin-bottom: 0.25rem;
+}
+
+/* Toggle Switch Button */
+.theme-control {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.theme-switch {
+    width: 52px;
+    height: 28px;
+    padding: 2px;
+    background: var(--switch-track);
+    border: 2px solid var(--border-common);
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.theme-switch[aria-checked="true"] {
+    justify-content: flex-end;
+}
+
+.switch-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--switch-thumb);
+    border-radius: 50%;
+}
+
+/* Action Button & Modal */
+.settings-btn {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: 2px solid var(--border-common);
+    border-radius: 8px;
+}
+
+dialog#passwordModal {
+    background: var(--card-bg);
+    color: var(--body-text);
+    border: 2px solid var(--border-common);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    max-width: 400px;
+    text-align: center;
+}
+
+dialog#passwordModal h3,
+dialog#passwordModal strong {
+    color: var(--heading-text);
+}
+
+dialog#passwordModal h3 {
+    margin-top: 0;
+}
+
+dialog#passwordModal p {
+    line-height: 1.45;
+    margin-bottom: 1.25rem;
+}
+
+dialog#passwordModal::backdrop {
+    background: var(--black);
+    opacity: 0.75;
 }

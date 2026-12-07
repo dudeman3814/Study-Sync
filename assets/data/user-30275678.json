@@ -1,23 +1,24 @@
-[
-  {
-    "taskNumber": 1,
-    "taskDetails": "some task, of a different user",
-    "status": 2,
-    "taskDateStart": "2026-11-18",
-    "taskDateDline": "2026-11-20"
-  },
-  {
-    "taskNumber": 2,
-    "taskDetails": "another task, of a different user",
-    "status": 1,
-    "taskDateStart": "2026-11-21",
-    "taskDateDline": "2026-11-25"
-  },
-  {
-    "taskNumber": 3,
-    "taskDetails": "yet another task, of a different user",
-    "status": 0,
-    "taskDateStart": "2026-11-23",
-    "taskDateDline": "2026-11-28"
-  }
-]
+{
+  "user_id": "30275678",
+  "theme": "dark",
+  "tasks": [
+    {
+      "id": 101,
+      "status": "not-started",
+      "due_date": "2026-12-14",
+      "details": "Prepare PHP session endpoints for MySQL integration"
+    },
+    {
+      "id": 102,
+      "status": "in-progress",
+      "due_date": "2026-12-18",
+      "details": "Review front-end theme toggle behavior"
+    },
+    {
+      "id": 103,
+      "status": "completed",
+      "due_date": "2026-12-23",
+      "details": "Some task"
+    }
+  ]
+}

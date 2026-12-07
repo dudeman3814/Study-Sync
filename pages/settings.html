@@ -43,9 +43,73 @@
 
     <div class="page-wrapper">
         <main>
-            <h1 class="font-bold">Settings</h1>
-            <!-- TODO: div container with the form settings options -->
+            <div class="settings-container font-reg">
+                <h1 class="font-bold">Account Settings</h1>
+
+                <!-- Appearance Section -->
+                <section class="settings-card" aria-labelledby="appearance-heading">
+                    <div>
+                        <h2 id="appearance-heading" class="font-bold">Appearance</h2>
+                        <p>Current theme: <strong id="themeStatus">Light</strong></p>
+                    </div>
+
+                    <div class="theme-control">
+                        <span id="switchLabel" class="font-bold">Dark Mode</span>
+                        <button type="button" id="themeToggle" class="theme-switch" role="switch" aria-checked="false"
+                            aria-labelledby="switchLabel">
+                            <span class="switch-thumb"></span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Security Section -->
+                <section class="settings-card" aria-labelledby="security-heading">
+                    <div>
+                        <h2 id="security-heading" class="font-bold">Security</h2>
+                        <p>College-managed account credentials</p>
+                    </div>
+
+                    <button type="button" id="openPasswordModal" class="settings-btn font-bold">
+                        Change Password
+                    </button>
+                </section>
+            </div>
+
+            <!-- Helpdesk Popup Modal -->
+            <dialog id="passwordModal" class="font-reg">
+                <h3 class="font-bold">Password Reset</h3>
+                <p><strong>Your account is managed by the college!</strong><br>Please ask your tutor or speak with the IT helpdesk to
+                    reset your password.</p>
+                <button type="button" id="closePasswordModal" class="settings-btn font-bold">Got it</button>
+            </dialog>
         </main>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const themeToggle = document.getElementById("themeToggle");
+                const themeStatus = document.getElementById("themeStatus");
+                const modal = document.getElementById("passwordModal");
+
+                function applyTheme(theme) {
+                    const isDark = theme === "dark";
+                    document.documentElement.setAttribute("data-theme", theme);
+                    themeToggle.setAttribute("aria-checked", isDark);
+                    themeStatus.textContent = isDark ? "Dark" : "Light";
+                }
+
+                const initialTheme = document.documentElement.getAttribute("data-theme") || "light";
+                applyTheme(initialTheme);
+
+                themeToggle.addEventListener("click", () => {
+                    const isCurrentlyDark = themeToggle.getAttribute("aria-checked") === "true";
+                    const newTheme = isCurrentlyDark ? "light" : "dark";
+                    applyTheme(newTheme);
+                });
+
+                document.getElementById("openPasswordModal").addEventListener("click", () => modal.showModal());
+                document.getElementById("closePasswordModal").addEventListener("click", () => modal.close());
+            });
+        </script>
         <footer>
             <p class="font-reg">StudySync &copy;2026</p>
         </footer>
