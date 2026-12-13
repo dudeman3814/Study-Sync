@@ -5,7 +5,7 @@ session_start();
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
     session_unset();
     session_destroy();
-    header("Location: ../home.php");
+    header("Location: pages/home.php");
     exit;
 }
 ?>
@@ -34,15 +34,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
 
         <nav class="sidebar-nav">
             <!-- Updated links from .html to .php -->
-            <a href="home.php" class="nav-item font-reg">
+            <a href="pages/home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.php" class="nav-item font-reg">
+            <a href="pages/tasks.php" class="nav-item font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.php" class="nav-item active font-reg">
+            <a href="pages/settings.php" class="nav-item active font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>

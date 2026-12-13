@@ -33,15 +33,15 @@ $tasks = [
 
         <nav class="sidebar-nav">
             <!-- Updated links to .php and moved 'active' class to Home -->
-            <a href="home.php" class="nav-item active font-reg">
+            <a href="pages/home.php" class="nav-item active font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.php" class="nav-item font-reg">
+            <a href="pages/tasks.php" class="nav-item font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.php" class="nav-item font-reg">
+            <a href="pages/settings.php" class="nav-item font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>

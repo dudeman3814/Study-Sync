@@ -31,7 +31,7 @@ $tasks = [
 
         <nav class="sidebar-nav">
             <!-- Updated links from .html to .php -->
-            <a href="home.php" class="nav-item font-reg">
+            <a href="pages/home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
@@ -39,7 +39,7 @@ $tasks = [
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.php" class="nav-item font-reg">
+            <a href="pages/settings.php" class="nav-item font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>

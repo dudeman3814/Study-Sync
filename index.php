@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Replace this block with your actual database lookup
     if ($username === '30271234' && $password === 'password') {
         $_SESSION['user_id'] = $username;
-        header("Location: tasks.php"); // Redirect to your TODO list page
+        header("Location: pages/home.php"); // Redirect to your TODO list page
         exit;
     } else {
         $error = "Invalid ID or password.";
