@@ -35,7 +35,7 @@ $tasks = [
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.php" class="nav-item active font-reg">
+            <a href="pages/tasks.php" class="nav-item active font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
