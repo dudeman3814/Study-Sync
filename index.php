@@ -9,13 +9,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Basic validation & placeholder authentication check
     // Replace this block with your actual database lookup
-    if ($username === '30271234' && $password === 'password') {
-        $_SESSION['user_id'] = $username;
-        header("Location: pages/home.php"); // Redirect to your TODO list page
-        exit;
-    } else {
-        $error = "Invalid ID or password.";
-    }
+if ($username === '30271234' && $password === 'password') {
+    $_SESSION['user_id'] = $username;
+    header("Location: home.php"); // Both files are already inside /pages/
+    exit;
+} else {
+    $error = "Invalid ID or password.";
+}
+
 }
 ?>
 <!DOCTYPE html>
