@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Check both username existence and password match in one condition
         if (mockUsers.hasOwnProperty(usernameInput) && mockUsers[usernameInput].password === passwordInput) {
-            window.location.href = "pages/home.html";
+            window.location.href = "pages/home.php"; // Redirect to the home page
         } else {
             console.log("Incorrect credentials, check carefully");
 
