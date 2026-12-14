@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Replace this block with your actual database lookup
 if ($username === '30271234' && $password === 'password') {
     $_SESSION['user_id'] = $username;
-    header("Location: home.php"); // Both files are already inside /pages/
+    header("Location: /study_sync/Study-Sync/pages/home.php");
     exit;
 } else {
     $error = "Invalid ID or password.";
