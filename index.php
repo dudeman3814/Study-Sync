@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Replace this block with your actual database lookup
 if ($username === '30271234' && $password === 'password') {
     $_SESSION['user_id'] = $username;
-    header("Location: /study_sync/Study-Sync/pages/home.php");
+    header("Location: pages/home.php");
     exit;
 } else {
     $error = "Invalid ID or password.";
@@ -41,7 +41,7 @@ if ($username === '30271234' && $password === 'password') {
     </header>
     <main>
         <!-- Added method="POST" so credentials aren't exposed in the URL -->
-        <form action="" method="POST" id="loginForm">
+        <form action="pages/home.php" method="POST" id="loginForm">
             <div id="loginPrompt" class="login-box">
                 <?php if (!empty($error)): ?>
                     <p class="font-bold" style="color: red;"><?php echo htmlspecialchars($error); ?></p>
