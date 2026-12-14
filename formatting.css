@@ -122,91 +122,6 @@ footer {
     overflow-wrap: break-word;
 }
 
-main:has(.columns-list) {
-    align-items: stretch;
-}
-
-.columns-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    width: 100%;
-    align-items: stretch;
-}
-
-/* Individual column styling */
-.columns-list>div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1rem;
-    gap: 1rem;
-}
-
-/* Vertical divider lines between columns */
-.columns-list>div:not(:last-child) {
-    border-right: solid var(--border-common);
-}
-
-/* Shared Pill Styling */
-.columns-list h1 {
-    font-size: 1.05rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border: 2px solid var(--black);
-    border-radius: 12px;
-    padding: 0.55rem 1.4rem;
-    margin-top: 0;
-}
-
-/* Column-Specific Colors */
-#not-started h1 {
-    background: var(--error-red);
-    color: var(--white);
-}
-
-#in-progress h1 {
-    background: var(--warning-amber);
-    color: var(--black);
-}
-
-#completed h1 {
-    background: var(--success-green);
-    color: var(--white);
-}
-
-/* Task Card Layout & Styling */
-.task-card {
-    width: 100%;
-    max-width: 340px;
-    box-sizing: border-box;
-    background: var(--card-bg);
-    border: 2px solid var(--border-common);
-    border-radius: 12px;
-    padding: 0.75rem 1rem;
-    box-shadow: 0 3px 6px rgba(2, 62, 138, 0.08);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-/* Top bar: Status dot + Dates */
-.task-left {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.5rem;
-    border-bottom: 1px solid var(--frosted-blue);
-    font-size: 0.85rem;
-    color: var(--card-subtext);
-}
-
-/* Task Description */
-.task-details {
-    margin: 0;
-    font-size: 1rem;
-    color: var(--text-common);
-    line-height: 1.35;
-}
-
 /* =========================================
    App Pages Sidebar Layout (home, tasks, settings)
    ========================================= */
@@ -407,4 +322,22 @@ dialog#passwordModal p {
 dialog#passwordModal::backdrop {
     background: var(--black);
     opacity: 0.75;
+}
+
+/* Task Legend */
+
+.task-legend li {
+    font-size: 1.7em;
+}
+
+.tl-high {
+    color: var(--error-red);
+}
+
+.tl-med {
+    color: var(--warning-amber);
+}
+
+.tl-low {
+    color: var(--success-green);
 }
