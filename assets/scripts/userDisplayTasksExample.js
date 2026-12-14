@@ -1,9 +1,9 @@
 // GOOGLE GEMINI GENERATED CODE FOR DEMONSTRATION PURPOSES ONLY!!!
 
-const statusMap = {
-    0: "not-started",
-    1: "in-progress",
-    2: "completed"
+const statusColorMap = {
+    "not-started": "status-red",
+    "in-progress": "status-yellow",
+    "completed": "status-green"
 };
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -17,8 +17,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             return response.json();
         })
-        .then(tasks => {
-            renderTasks(tasks);
+        .then(data => {
+            if (data.theme) {
+                document.documentElement.setAttribute("data-theme", data.theme);
+            }
+            const tasks = Array.isArray(data) ? data : data.tasks;
+            renderTasks(tasks || []);
         })
         .catch(error => {
             console.error("Error loading demo tasks:", error);
@@ -26,26 +30,26 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function renderTasks(tasks) {
+    const taskList = document.getElementById("task-list");
+    if (!taskList) return;
+
+    taskList.innerHTML = "";
+
     tasks.forEach(task => {
-        const columnId = statusMap[task.status];
-        if (!columnId) return;
+        const statusClass = statusColorMap[task.status] || "status-red";
 
-        const targetColumn = document.getElementById(columnId);
-        if (!targetColumn) return;
+        const taskPill = document.createElement("div");
+        taskPill.classList.add("task-pill");
+        taskPill.dataset.taskId = task.id;
+        if (task.due_date) {
+            taskPill.title = `Due: ${task.due_date}`;
+        }
 
-        const taskCard = document.createElement("div");
-        taskCard.classList.add("task-card");
-        taskCard.dataset.taskNumber = task.taskNumber;
-
-        taskCard.innerHTML = `
-            <div class="task-left">
-                <span class="task-dates font-bold">Start: ${task.taskDateStart} &rarr; Deadline: ${task.taskDateDline}</span>
-            </div>
-            <div class="task-right">
-                <p class="task-details font-reg">${task.taskDetails}</p>
-            </div>
+        taskPill.innerHTML = `
+            <span class="status-dot ${statusClass}"></span>
+            <span class="task-title font-bold">${task.details}</span>
         `;
 
-        targetColumn.appendChild(taskCard);
+        taskList.appendChild(taskPill);
     });
 }
