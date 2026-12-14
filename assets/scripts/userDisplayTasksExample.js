@@ -36,10 +36,9 @@ function renderTasks(tasks) {
     taskList.innerHTML = "";
 
     tasks.forEach(task => {
-        const statusClass = statusColorMap[task.status] || "status-red";
+        const statusClass = statusColorMap[task.status];
 
         const taskPill = document.createElement("div");
-        taskPill.classList.add("task-pill");
         taskPill.dataset.taskId = task.id;
         if (task.due_date) {
             taskPill.title = `Due: ${task.due_date}`;
