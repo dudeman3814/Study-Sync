@@ -14,6 +14,7 @@
         rel="stylesheet">
     <!-- Custom Fonts End -->
     <script src="../assets/scripts/userDisplayTasksExample.js"></script>
+    <script src="../assets/scripts/taskCalendarExample.js" defer></script>
 </head>
 
 <body class="app-layout">
@@ -46,6 +47,27 @@
         <main>
             <div>
                 <h1 class="font-bold">Your Schedule</h1>
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <button type="button" id="prev-month">&lt;</button>
+                        <span id="month-label"></span>
+                        <button type="button" id="next-month">&gt;</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mo</th>
+                                <th>Tu</th>
+                                <th>We</th>
+                                <th>Th</th>
+                                <th>Fr</th>
+                                <th>St</th>
+                                <th>Su</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendar-body"></tbody>
+                    </table>
+                </div>
             </div>
             <div class="task-list-and-legend">
                 <h1 class="font-bold">Your Tasks</h1>
