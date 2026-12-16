@@ -1,22 +1,23 @@
 <?php
-// Start a session to store user login state across pages
 session_start();
 
-// Check if the form was submitted via GET
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    // Basic validation & placeholder authentication check
-    // Replace this block with your actual database lookup
-if ($username === '30271234' && $password === 'password') {
-    $_SESSION['user_id'] = $username;
-    header("Location: pages/home.php");
-    exit;
-} else {
-    $error = "Invalid ID or password.";
-}
+    $demoCredentials = [
+        '30271234' => 'password',
+        '30275678' => 'different',
+    ];
 
+    if (isset($demoCredentials[$username]) && hash_equals($demoCredentials[$username], $password)) {
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $username;
+        header('Location: pages/home.php');
+        exit;
+    }
+
+    $error = 'Invalid ID or password.';
 }
 ?>
 <!DOCTYPE html>
@@ -41,20 +42,17 @@ if ($username === '30271234' && $password === 'password') {
         <h2 class="font-ibold">a bespoke TODO list app</h2>
     </header>
     <main>
-        <!-- Added method="POST" so credentials aren't exposed in the URL -->
-        <form action="pages/home.php" method="POST" id="loginForm">
+        <form action="index.php" method="POST" id="loginForm">
             <div id="loginPrompt" class="login-box">
                 <?php if (!empty($error)): ?>
-                    <p class="font-bold" style="color: red;"><?php echo htmlspecialchars($error); ?></p>
+                    <p class="font-bold login-error"><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></p>
                 <?php endif; ?>
 
                 <label for="username" class="font-bold">ID:</label>
                 <input type="text" name="username" id="username" pattern="\d+" required class="font-bold" placeholder="30271234">
                 <label for="password" class="font-bold">Password:</label>
                 <input type="password" name="password" id="password" required class="font-bold">
-                
                 <input type="submit" name="submit" id="submit" value="Login" class="font-bold">
-                <script src="assets/scripts/userLoginExample.js"></script>
             </div>
         </form>
     </main>

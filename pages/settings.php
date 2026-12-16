@@ -1,13 +1,25 @@
 <?php
+require_once __DIR__ . '/../includes/user_data.php';
 session_start();
-
-// Handle logout request if submitted
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
-    session_unset();
-    session_destroy();
-    header("Location: pages/home.php");
+$userId = $_SESSION['user_id'] ?? null;
+if (!is_string($userId)) {
+    header('Location: ../index.php');
     exit;
 }
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['theme'])) {
+    $theme = $_POST['theme'];
+    if (in_array($theme, ['light', 'dark'], true)) {
+        $userData = loadUserData($userId);
+        $userData['theme'] = $theme;
+        saveUserData($userId, $userData);
+    }
+    header('Location: settings.php');
+    exit;
+}
+
+$userData = loadUserData($userId);
+$theme = $userData['theme'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,31 +30,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
     <title>StudySync - Settings</title>
     <link rel="stylesheet" href="../stylings.css">
     <link rel="stylesheet" href="../formatting.css">
-    <!-- Custom Fonts Start -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com"
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
         rel="stylesheet">
-    <!-- Custom Fonts End -->
 </head>
 
-<body class="app-layout">
+<body class="app-layout" data-theme="<?php echo htmlspecialchars($theme, ENT_QUOTES, 'UTF-8'); ?>">
     <header class="sidebar">
         <div class="sidebar-top">
             <h1 class="font-ibold">StudySync</h1>
         </div>
 
         <nav class="sidebar-nav">
-            <!-- Updated links from .html to .php -->
-            <a href="pages/home.php" class="nav-item font-reg">
+            <a href="home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="pages/tasks.php" class="nav-item font-reg">
+            <a href="tasks.php" class="nav-item font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="pages/settings.php" class="nav-item active font-reg">
+            <a href="settings.php" class="nav-item active font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>
@@ -50,42 +59,33 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
 
         <div class="sidebar-bottom">
             <span class="grad-icon">🎓</span>
+            <form action="../logout.php" method="post">
+                <button class="settings-btn" type="submit">Log out</button>
+            </form>
         </div>
     </header>
 
     <div class="page-wrapper">
         <main>
-            <h1 class="font-bold">Settings</h1>
+            <section class="settings-container">
+                <h1 class="font-bold">Settings</h1>
+                <div class="settings-card">
+                    <div>
+                        <h2 class="font-bold">Appearance</h2>
+                        <p>Current theme: <span id="themeStatus"><?php echo htmlspecialchars(ucfirst($theme), ENT_QUOTES, 'UTF-8'); ?></span></p>
+                    </div>
+                    <form method="post" action="settings.php">
+                        <button class="settings-btn" id="themeToggle" type="submit" name="theme"
+                            value="<?php echo $theme === 'dark' ? 'light' : 'dark'; ?>"
+                            aria-checked="<?php echo $theme === 'dark' ? 'true' : 'false'; ?>">
+                            Switch to <?php echo $theme === 'dark' ? 'light' : 'dark'; ?> theme
+                        </button>
+                    </form>
+                </div>
+            </section>
         </main>
-
-        <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                const themeToggle = document.getElementById("themeToggle");
-                const themeStatus = document.getElementById("themeStatus");
-                const modal = document.getElementById("passwordModal");
-
-                function applyTheme(theme) {
-                    const isDark = theme === "dark";
-                    document.documentElement.setAttribute("data-theme", theme);
-                    themeToggle.setAttribute("aria-checked", isDark);
-                    themeStatus.textContent = isDark ? "Dark" : "Light";
-                }
-
-                const initialTheme = document.documentElement.getAttribute("data-theme") || "light";
-                applyTheme(initialTheme);
-
-                themeToggle.addEventListener("click", () => {
-                    const isCurrentlyDark = themeToggle.getAttribute("aria-checked") === "true";
-                    const newTheme = isCurrentlyDark ? "light" : "dark";
-                    applyTheme(newTheme);
-                });
-
-                document.getElementById("openPasswordModal").addEventListener("click", () => modal.showModal());
-                document.getElementById("closePasswordModal").addEventListener("click", () => modal.close());
-            });
-        </script>
         <footer>
-            <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>
+            <p class="font-reg">StudySync &copy;<?php echo date('Y'); ?></p>
         </footer>
     </div>
 </body>

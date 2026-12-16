@@ -1,11 +1,12 @@
 <?php
+require_once __DIR__ . '/../includes/user_data.php';
 session_start();
-// Placeholder tasks grouped by status (replace with a database query later)
-$tasks = [
-    ['id' => 1, 'title' => 'Set up MySQL database', 'status' => 'not-started'],
-    ['id' => 2, 'title' => 'Convert HTML files to PHP', 'status' => 'in-progress'],
-    ['id' => 3, 'title' => 'Design StudySync UI', 'status' => 'completed'],
-];
+$userId = $_SESSION['user_id'] ?? null;
+if (!is_string($userId)) {
+    header('Location: ../index.php');
+    exit;
+}
+$userData = loadUserData($userId);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,33 +16,30 @@ $tasks = [
     <title>StudySync - Home</title>
     <link rel="stylesheet" href="../stylings.css">
     <link rel="stylesheet" href="../formatting.css">
-    <!-- Custom Fonts Start -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
         rel="stylesheet">
-    <!-- Custom Fonts End -->
-    <!-- Note: Remove or update this JS file once PHP handles rendering tasks -->
-    <script src="../assets/scripts/userDisplayTasksExample.js"></script>
+    <script src="../assets/scripts/userDisplayTasksExample.js" defer></script>
+    <script src="../assets/scripts/taskCalendarExample.js" defer></script>
 </head>
 
-<body class="app-layout">
+<body class="app-layout" data-theme="<?php echo htmlspecialchars($userData['theme'], ENT_QUOTES, 'UTF-8'); ?>">
     <header class="sidebar">
         <div class="sidebar-top">
             <h1 class="font-ibold">StudySync</h1>
         </div>
 
         <nav class="sidebar-nav">
-            <!-- Updated links to .php and moved 'active' class to Home -->
-            <a href="pages/home.php" class="nav-item active font-reg">
+            <a href="home.php" class="nav-item active font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="pages/tasks.php" class="nav-item font-reg">
+            <a href="tasks.php" class="nav-item font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="pages/settings.php" class="nav-item font-reg">
+            <a href="settings.php" class="nav-item font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>
@@ -49,48 +47,41 @@ $tasks = [
 
         <div class="sidebar-bottom">
             <span class="grad-icon">🎓</span>
+            <form action="../logout.php" method="post">
+                <button class="settings-btn" type="submit">Log out</button>
+            </form>
         </div>
     </header>
 
     <div class="page-wrapper">
         <main>
-            <div class="columns-list">
-                <div id="not-started">
-                    <h1 class="font-bold">Not Started</h1>
-                    <?php foreach ($tasks as $task): ?>
-                        <?php if ($task['status'] === 'not-started'): ?>
-                            <div class="task-card font-reg">
-                                <?php echo htmlspecialchars($task['title']); ?>
-                            </div>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                </div>
+            <div class="home-content">
+                <section id="task-list" class="columns-list" data-view="board" aria-label="Tasks by status"></section>
+                <p id="task-load-error" class="login-error" role="alert"></p>
 
-                <div id="in-progress">
-                    <h1 class="font-bold">In Progress</h1>
-                    <?php foreach ($tasks as $task): ?>
-                        <?php if ($task['status'] === 'in-progress'): ?>
-                            <div class="task-card font-reg">
-                                <?php echo htmlspecialchars($task['title']); ?>
-                            </div>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                </div>
-
-                <div id="completed">
-                    <h1 class="font-bold">Completed</h1>
-                    <?php foreach ($tasks as $task): ?>
-                        <?php if ($task['status'] === 'completed'): ?>
-                            <div class="task-card font-reg">
-                                <?php echo htmlspecialchars($task['title']); ?>
-                            </div>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                </div>
+                <section class="calendar-card" aria-label="Task calendar">
+                    <div class="calendar-heading">
+                        <button id="prev-month" type="button" aria-label="Previous month">&lt;</button>
+                        <h2 id="month-label" class="font-bold"></h2>
+                        <button id="next-month" type="button" aria-label="Next month">&gt;</button>
+                    </div>
+                    <table class="task-calendar">
+                        <thead>
+                            <tr>
+                                <th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th>
+                                <th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th>
+                                <th scope="col">Sun</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendar-body"></tbody>
+                    </table>
+                    <h3 class="font-bold">Tasks due on selected date</h3>
+                    <ul id="calendar-task-list"></ul>
+                </section>
             </div>
         </main>
         <footer>
-            <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>
+            <p class="font-reg">StudySync &copy;<?php echo date('Y'); ?></p>
         </footer>
     </div>
 </body>

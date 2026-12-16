@@ -341,3 +341,98 @@ dialog#passwordModal::backdrop {
 .tl-low {
     color: var(--success-green);
 }
+
+.home-content {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.columns-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.task-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.6rem 0;
+    padding: 0.8rem;
+    background: var(--card-bg);
+    border: 2px solid var(--border-common);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-card {
+    padding: 1rem;
+    border: 2px solid var(--border-common);
+    border-radius: 12px;
+    background: var(--card-bg);
+}
+
+.calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.calendar-heading button,
+.task-calendar button {
+    cursor: pointer;
+    color: var(--body-text);
+    background: var(--input-bg);
+    border: 1px solid var(--border-common);
+    border-radius: 4px;
+}
+
+.task-calendar {
+    width: 100%;
+    table-layout: fixed;
+    text-align: center;
+}
+
+.task-calendar button {
+    width: 2rem;
+    height: 2rem;
+}
+
+.task-calendar button.active {
+    outline: 2px solid var(--bright-teal-blue);
+}
+
+.task-calendar button.has-tasks::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 5px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--error-red);
+}
+
+.task-page-content {
+    width: 100%;
+}
+
+.task-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 900px) {
+    .home-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .columns-list {
+        grid-template-columns: 1fr;
+    }
+}
