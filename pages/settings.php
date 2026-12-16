@@ -56,13 +56,34 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
     <div class="page-wrapper">
         <main>
             <h1 class="font-bold">Settings</h1>
-            <p class="font-reg">Account ID: <?php echo htmlspecialchars($_SESSION['user_id']); ?></p>
-
-            <!-- Working Logout Form -->
-            <form action="" method="POST">
-                <button type="submit" name="logout" class="font-bold">Log Out</button>
-            </form>
         </main>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const themeToggle = document.getElementById("themeToggle");
+                const themeStatus = document.getElementById("themeStatus");
+                const modal = document.getElementById("passwordModal");
+
+                function applyTheme(theme) {
+                    const isDark = theme === "dark";
+                    document.documentElement.setAttribute("data-theme", theme);
+                    themeToggle.setAttribute("aria-checked", isDark);
+                    themeStatus.textContent = isDark ? "Dark" : "Light";
+                }
+
+                const initialTheme = document.documentElement.getAttribute("data-theme") || "light";
+                applyTheme(initialTheme);
+
+                themeToggle.addEventListener("click", () => {
+                    const isCurrentlyDark = themeToggle.getAttribute("aria-checked") === "true";
+                    const newTheme = isCurrentlyDark ? "light" : "dark";
+                    applyTheme(newTheme);
+                });
+
+                document.getElementById("openPasswordModal").addEventListener("click", () => modal.showModal());
+                document.getElementById("closePasswordModal").addEventListener("click", () => modal.close());
+            });
+        </script>
         <footer>
             <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>
         </footer>

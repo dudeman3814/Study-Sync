@@ -53,17 +53,6 @@ $tasks = [
     <div class="page-wrapper">
         <main>
             <h1 class="font-bold">My Tasks</h1>
-            <p class="font-reg">Logged in as ID: <?php echo htmlspecialchars($_SESSION['user_id']); ?></p>
-
-            <!-- Example dynamic task loop -->
-            <ul class="task-list">
-                <?php foreach ($tasks as $task): ?>
-                    <li class="font-reg">
-                        <?php echo htmlspecialchars($task['title']); ?>
-                        <?php if ($task['completed']) echo "✔️"; ?>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
         </main>
         <footer>
             <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>

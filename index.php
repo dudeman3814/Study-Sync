@@ -33,6 +33,7 @@ if ($username === '30271234' && $password === 'password') {
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
         rel="stylesheet">
     <!-- Custom Fonts End -->
+    <script src="assets/scripts/userLoginExample.js" defer></script>
 </head>
 <body>
     <header>
@@ -48,14 +49,11 @@ if ($username === '30271234' && $password === 'password') {
                 <?php endif; ?>
 
                 <label for="username" class="font-bold">ID:</label>
-                <input type="text" name="username" id="username" pattern="\d+" required class="font-bold" placeholder="30271234" value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>">
-                
+                <input type="text" name="username" id="username" pattern="\d+" required class="font-bold" placeholder="30271234">
                 <label for="password" class="font-bold">Password:</label>
                 <input type="password" name="password" id="password" required class="font-bold">
                 
                 <input type="submit" name="submit" id="submit" value="Login" class="font-bold">
-                
-                <!-- Note: Remove or update this JS file if it intercepts form submission -->
                 <script src="assets/scripts/userLoginExample.js"></script>
             </div>
         </form>
