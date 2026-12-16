@@ -1,6 +1,14 @@
+<?php
+session_start();
+
+// Placeholder tasks array (replace this with a database query later)
+$tasks = [
+    ['id' => 1, 'title' => 'Complete PHP conversion', 'completed' => false],
+    ['id' => 2, 'title' => 'Review lecture notes', 'completed' => true],
+];
+?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +18,7 @@
     <!-- Custom Fonts Start -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    <link href="https://googleapis.com"
         rel="stylesheet">
     <!-- Custom Fonts End -->
 </head>
@@ -22,15 +30,16 @@
         </div>
 
         <nav class="sidebar-nav">
-            <a href="home.html" class="nav-item font-reg">
+            <!-- Updated links from .html to .php -->
+            <a href="pages/home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.html" class="nav-item active font-reg">
+            <a href="pages/tasks.php" class="nav-item active font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.html" class="nav-item font-reg">
+            <a href="pages/settings.php" class="nav-item font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>
@@ -44,12 +53,10 @@
     <div class="page-wrapper">
         <main>
             <h1 class="font-bold">My Tasks</h1>
-            <!-- TODO: div display container following designs and adding add tasks form  -->
         </main>
         <footer>
-            <p class="font-reg">StudySync &copy;2026</p>
+            <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>
         </footer>
     </div>
 </body>
-
 </html>

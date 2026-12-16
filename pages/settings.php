@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+// Handle logout request if submitted
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
+    session_unset();
+    session_destroy();
+    header("Location: pages/home.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,7 +21,7 @@
     <!-- Custom Fonts Start -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    <link href="https://googleapis.com"
         rel="stylesheet">
     <!-- Custom Fonts End -->
 </head>
@@ -22,15 +33,16 @@
         </div>
 
         <nav class="sidebar-nav">
-            <a href="home.html" class="nav-item font-reg">
+            <!-- Updated links from .html to .php -->
+            <a href="pages/home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.html" class="nav-item font-reg">
+            <a href="pages/tasks.php" class="nav-item font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.html" class="nav-item active font-reg">
+            <a href="pages/settings.php" class="nav-item active font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>
@@ -43,45 +55,7 @@
 
     <div class="page-wrapper">
         <main>
-            <div class="settings-container font-reg">
-                <h1 class="font-bold">Account Settings</h1>
-
-                <!-- Appearance Section -->
-                <section class="settings-card" aria-labelledby="appearance-heading">
-                    <div>
-                        <h2 id="appearance-heading" class="font-bold">Appearance</h2>
-                        <p>Current theme: <strong id="themeStatus">Light</strong></p>
-                    </div>
-
-                    <div class="theme-control">
-                        <span id="switchLabel" class="font-bold">Dark Mode</span>
-                        <button type="button" id="themeToggle" class="theme-switch" role="switch" aria-checked="false"
-                            aria-labelledby="switchLabel">
-                            <span class="switch-thumb"></span>
-                        </button>
-                    </div>
-                </section>
-
-                <!-- Security Section -->
-                <section class="settings-card" aria-labelledby="security-heading">
-                    <div>
-                        <h2 id="security-heading" class="font-bold">Security</h2>
-                        <p>College-managed account credentials</p>
-                    </div>
-
-                    <button type="button" id="openPasswordModal" class="settings-btn font-bold">
-                        Change Password
-                    </button>
-                </section>
-            </div>
-
-            <!-- Helpdesk Popup Modal -->
-            <dialog id="passwordModal" class="font-reg">
-                <h3 class="font-bold">Password Reset</h3>
-                <p><strong>Your account is managed by the college!</strong><br>Please ask your tutor or speak with the IT helpdesk to
-                    reset your password.</p>
-                <button type="button" id="closePasswordModal" class="settings-btn font-bold">Got it</button>
-            </dialog>
+            <h1 class="font-bold">Settings</h1>
         </main>
 
         <script>
@@ -111,7 +85,7 @@
             });
         </script>
         <footer>
-            <p class="font-reg">StudySync &copy;2026</p>
+            <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>
         </footer>
     </div>
 </body>
