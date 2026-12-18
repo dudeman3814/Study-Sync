@@ -1,6 +1,21 @@
+<?php
+session_start();
+
+// Redirect to login page if the user is not logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../home.php"); // Adjust path based on your folder structure
+    exit;
+}
+
+// Placeholder tasks grouped by status (replace with a database query later)
+$tasks = [
+    ['id' => 1, 'title' => 'Set up MySQL database', 'status' => 'not-started'],
+    ['id' => 2, 'title' => 'Convert HTML files to PHP', 'status' => 'in-progress'],
+    ['id' => 3, 'title' => 'Design StudySync UI', 'status' => 'completed'],
+];
+?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,15 +38,15 @@
         </div>
 
         <nav class="sidebar-nav">
-            <a href="home.html" class="nav-item font-reg">
+            <a href="home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.html" class="nav-item font-reg">
+            <a href="tasks.php" class="nav-item font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.html" class="nav-item active font-reg">
+            <a href="settings.php" class="nav-item active font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>
