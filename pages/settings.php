@@ -22,15 +22,15 @@
         </div>
 
         <nav class="sidebar-nav">
-            <a href="home.html" class="nav-item font-reg">
+            <a href="home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.html" class="nav-item font-reg">
+            <a href="tasks.php" class="nav-item font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.html" class="nav-item active font-reg">
+            <a href="settings.php" class="nav-item active font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>
